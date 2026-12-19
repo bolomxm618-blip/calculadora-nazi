@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>NAZIS CHEAT | Calculadora de descuentos</title>
+<style>
+:root{color-scheme:dark;--bg:#070707;--panel:#111;--panel2:#171717;--line:#303030;--red:#ff2638;--red2:#c90019;--white:#f8f8f8;--muted:#a7a7a7;--glow:0 0 18px #ff263866,0 0 42px #ff263822}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#351016 0,transparent 42%),radial-gradient(ellipse at 100% 80%,#25080c 0,transparent 35%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:clamp(14px,3vw,32px);display:flex;align-items:center;justify-content:center}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+.shell{width:min(100%,960px);position:relative}.topline{height:3px;width:100%;background:linear-gradient(90deg,transparent,var(--red),#fff,var(--red),transparent);box-shadow:var(--glow);border-radius:9px;margin-bottom:clamp(18px,3vw,30px)}
+.header{text-align:center;margin-bottom:clamp(20px,4vw,34px)}.logo-wrap{width:min(100%,570px);margin:0 auto 18px;position:relative}.logo-wrap:after{content:"";position:absolute;inset:15% 10%;z-index:-1;background:#ff142c;filter:blur(55px);opacity:.2}.logo{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;filter:drop-shadow(0 10px 24px #000) drop-shadow(0 0 13px #ff1b2d55)}
+.kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid #76202a;background:#1b0b0e;color:#ffb8bf;border-radius:999px;padding:7px 13px;font-size:11px;letter-spacing:1.7px;font-weight:850}.kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+h1{font-size:clamp(22px,4vw,34px);letter-spacing:1.5px;margin:13px 0 7px;font-weight:900;text-shadow:0 0 18px #ff263833}.subtitle{color:var(--muted);font-size:clamp(12px,2vw,14px);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:18px;align-items:stretch}
+.card{background:linear-gradient(145deg,#171717,#0d0d0d);border:1px solid #393939;border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:0 22px 65px #0009;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),#fff,transparent);opacity:.9}
+.section-title{font-size:12px;letter-spacing:1.8px;color:#ff7c87;font-weight:900;margin:2px 0 20px;display:flex;align-items:center;gap:9px}.section-title span{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#2a0b10;border:1px solid #74202b;color:#fff;font-size:14px}
+label{display:block;font-size:13px;font-weight:750;color:#e8e8e8;margin:16px 0 8px}input,select{width:100%;height:51px;border:1px solid #3b3b3b;border-radius:12px;background:#080808;color:#fff;padding:0 14px;font:inherit;font-size:15px;outline:none;transition:.18s}input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff263822,0 0 15px #ff263822}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.hint{font-size:11px;color:#818181;margin-top:7px}.error{font-size:12px;color:#ff9ba4;min-height:17px;margin-top:9px}
+.result-card{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#1b0c0f,#0e0e0e);border-color:#6b1c27;box-shadow:var(--glow),0 22px 65px #0009}
+.result-label{font-size:11px;letter-spacing:1.7px;color:#ff9ca5;font-weight:900}.total{font-size:clamp(34px,6vw,54px);font-weight:950;letter-spacing:-2px;line-height:1.08;margin:14px 0 8px;color:#fff;text-shadow:0 0 16px #ff263855;overflow-wrap:anywhere}.saving{font-size:13px;color:#c9c9c9}.saving strong{color:#ff6674}.rule{height:1px;background:linear-gradient(90deg,#8d2530,transparent);margin:22px 0 14px}.row{display:flex;justify-content:space-between;gap:12px;margin:12px 0;font-size:13px;color:#aaa}.row strong{color:#fff;text-align:right}.copy{height:50px;border:0;border-radius:12px;background:linear-gradient(100deg,#ff3548,#c90019);color:white;font-size:13px;font-weight:950;letter-spacing:.3px;cursor:pointer;box-shadow:0 0 22px #ff263844;transition:transform .15s,filter .15s;margin-top:14px}.copy:hover{filter:brightness(1.15);transform:translateY(-2px)}.copy:active{transform:translateY(0)}
+.footer{text-align:center;color:#777;font-size:11px;line-height:1.6;margin:18px auto 0;max-width:680px}.footer b{color:#bbb;letter-spacing:1px}
+@media(max-width:700px){body{align-items:flex-start}.layout{grid-template-columns:1fr}.logo-wrap{width:min(100%,480px)}.result-card{min-height:300px}.header{margin-bottom:20px}}
+@media(max-width:390px){.fields{grid-template-columns:1fr;gap:0}.card{padding:17px}.total{font-size:35px}}
+</style>
+</head>
+<body>
+<main class="shell">
+ <div class="topline"></div>
+ <header class="header">
+  <div class="logo-wrap"><img class="logo" src="./logo-navideno.webp" alt="Logo navideño de NAZIS CHEAT"></div>
+  <div class="kicker">HERRAMIENTA OFICIAL PARA SOPORTE</div>
+  <h1>CALCULADORA DE DESCUENTOS</h1>
+  <p class="subtitle">Calcula el precio final antes de enviarle la cotización a tu cliente.</p>
+ </header>
+ <section class="layout">
+  <div class="card">
+   <div class="section-title"><span>01</span> DATOS DE LA VENTA</div>
+   <label for="currency">Selecciona la moneda</label>
+   <select id="currency">
+    <option value="USD">Dólares estadounidenses — USD ($)</option><option value="MXN">Pesos mexicanos — MXN ($)</option><option value="COP">Pesos colombianos — COP ($)</option><option value="PEN">Soles peruanos — PEN (S/)</option><option value="BRL">Reales brasileños — BRL (R$)</option><option value="ARS">Pesos argentinos — ARS ($)</option><option value="CLP">Pesos chilenos — CLP ($)</option><option value="GTQ">Quetzales guatemaltecos — GTQ (Q)</option><option value="HNL">Lempiras hondureñas — HNL (L)</option><option value="CRC">Colones costarricenses — CRC (₡)</option><option value="DOP">Pesos dominicanos — DOP (RD$)</option><option value="BOB">Bolivianos — BOB (Bs)</option><option value="PYG">Guaraníes paraguayos — PYG (₲)</option><option value="UYU">Pesos uruguayos — UYU ($U)</option><option value="EUR">Euros — EUR (€)</option>
+   </select>
+   <div class="fields">
+    <div><label for="price">Precio original</label><input id="price" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej. 25.00" value="100"></div>
+    <div><label for="discount">Descuento (%)</label><input id="discount" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="Ej. 15" value="20"></div>
+   </div>
+   <div class="hint">El descuento se aplica sobre el precio original.</div>
+   <div class="error" id="error" role="alert"></div>
+  </div>
+  <div class="card result-card" aria-live="polite">
+   <div>
+    <div class="section-title"><span>02</span> RESULTADO</div>
+    <div class="result-label">TOTAL QUE DEBES COBRAR</div>
+    <div class="total" id="total">$80.00</div>
+    <div class="saving" id="saved">El cliente ahorra <strong>$20.00</strong> (20%).</div>
+    <div class="rule"></div>
+    <div class="row"><span>Precio original</span><strong id="original">$100.00</strong></div>
+    <div class="row"><span>Descuento aplicado</span><strong id="discountValue">−$20.00</strong></div>
+   </div>
+   <button class="copy" id="copy" type="button">COPIAR RESUMEN PARA EL CLIENTE</button>
+  </div>
+ </section>
+ <p class="footer"><b>NAZIS CHEAT</b> · PANEL DE SOPORTE<br>Las monedas son formatos de cálculo independientes. Esta herramienta no convierte divisas ni consulta tipos de cambio.</p>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id);const currency=$('currency'),price=$('price'),discount=$('discount');let summary='';
+const fmt=(n,c)=>{try{return new Intl.NumberFormat('es',{style:'currency',currency:c,maximumFractionDigits:2}).format(n)}catch{return c+' '+n.toFixed(2)}};
+function update(){const p=Number(price.value),d=Number(discount.value),c=currency.value;const bad=price.value.trim()===''||discount.value.trim()===''||!Number.isFinite(p)||!Number.isFinite(d)||p<0||d<0||d>100;
+if(bad){$('error').textContent='Introduce un precio válido y un descuento entre 0% y 100%.';$('total').textContent='—';$('saved').textContent='Revisa los valores ingresados.';$('original').textContent='—';$('discountValue').textContent='—';summary='';return}
+$('error').textContent='';const cut=p*d/100,total=p-cut;$('total').textContent=fmt(total,c);$('saved').innerHTML='El cliente ahorra <strong>'+fmt(cut,c)+'</strong> ('+d+'%).';$('original').textContent=fmt(p,c);$('discountValue').textContent='−'+fmt(cut,c);summary='NAZIS CHEAT\\nPrecio original: '+fmt(p,c)+'\\nDescuento: '+d+'% ('+fmt(cut,c)+')\\nTOTAL A PAGAR: '+fmt(total,c)}
+[currency,price,discount].forEach(el=>el.addEventListener('input',update));
+$('copy').addEventListener('click',async()=>{if(!summary)return;const btn=$('copy');try{await navigator.clipboard.writeText(summary);btn.textContent='¡RESUMEN COPIADO!'}catch{btn.textContent='NO SE PUDO COPIAR'}setTimeout(()=>btn.textContent='COPIAR RESUMEN PARA EL CLIENTE',2200)});update()})();
+</script>
+</body>
+</html>
